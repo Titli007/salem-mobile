@@ -1,0 +1,50 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "pt-BR": {
+        "releaseNotes": "\nPath chegou.\nDefina uma meta com suas próprias palavras — \"ter mais paciência com meus filhos\", \"reconectar ao Shabat\", qualquer coisa em direção à qual você queira caminhar. Shalem construirá um Caminho de sete dias de sabedoria judaica ao seu redor. A cada manhã, uma história escolhida para sua jornada chega, junto com três práticas encarnadas (Echo, Naming, Walking). Dia após dia, marcados pelas letras hebraicas de א a ז, a sabedoria te leva um passo mais perto do que importa.\nShare continua aqui para o momento presente — entrada por voz ou texto, uma reflexão, três dias de práticas. Path é para o que você está caminhando ao longo de sete dias.\nAlém disso, melhorias de desempenho e pequenos ajustes em todo o app.",
+        "promoText": "Novidade: o Caminho chegou. Defina um objetivo — Shalem constrói uma jornada de 7 dias de sabedoria da Torá, Talmud e chassídica para te guiar. Uma reflexão de cada vez."
+      },
+      "de-DE": {
+        "releaseNotes": "Path ist da.\nFormuliere ein Ziel in eigenen Worten – „geduldiger mit meinen Kindern sein\", „mich wieder mit Schabbat verbinden\", was auch immer du anstrebst. Shalem baut darum einen siebentägigen Pfad jüdischer Weisheit. Jeden Morgen kommt eine Geschichte, die für deinen Weg ausgewählt wurde, zusammen mit drei verkörperten Praktiken (Echo, Naming, Walking). Tag für Tag, markiert mit hebräischen Buchstaben von א bis ז, bringt dich die Weisheit einen Schritt näher an das, was zählt.\nShare bleibt für den gegenwärtigen Moment – Sprach- oder Texteingabe, eine Reflexion, drei Tage Praxis. Path ist für das, worauf du über sieben Tage zugehst.\nDazu Leistungsverbesserungen und kleine Feinheiten überall in der App.",
+        "promoText": "Neu: Der Weg ist da. Setz ein Ziel — Shalem baut dir eine 7-Tage-Reise mit Torah-, Talmud- und chassidischer Weisheit. Eine Besinnung nach der anderen."
+      },
+      "es-MX": {
+        "releaseNotes": "Path ya está aquí.\nDefine una meta con tus propias palabras: \"ser más paciente con mis hijos\", \"reconectar con Shabat\", lo que quieras buscar. Shalem construirá un Camino de siete días de sabiduría judía a tu alrededor. Cada mañana llega una historia elegida para tu trayecto, acompañada de tres prácticas encarnadas (Echo, Naming, Walking). Día a día, marcados con las letras hebreas de א a ז, la sabiduría te acerca un paso más a lo que importa.\nShare sigue aquí para el momento presente: entrada de voz o texto, una reflexión, tres días de prácticas. Path es para lo que estás recorriendo a lo largo de siete días.\nAdemás, mejoras de rendimiento y pequeños ajustes en toda la app.",
+        "promoText": "Nuevo: el Camino llegó. Establece un objetivo — Shalem construye un viaje de 7 días de sabiduría de la Torá, Talmud y tradición jasídica. Una reflexión a la vez."
+      },
+      "zh-Hans": {
+        "releaseNotes": "Path 上线了。\n用你自己的话设定一个目标——\"对孩子更有耐心\"、\"重新与安息日连接\",任何你想走向的方向。Shalem 会围绕它为你构建一段七天的犹太智慧之路。每天清晨,一则为你的旅程精心挑选的故事会到来,搭配三项身体力行的练习(Echo、Naming、Walking)。日复一日,以希伯来字母 א 到 ז 标记,智慧带你一步步靠近真正重要的事。\nShare 依然在这里,陪伴你的当下时刻——语音或文字输入,一次反思,三天练习。Path 则是为你七天的方向而设。\n此外,性能优化与各处的细节打磨",
+        "promoText": "全新功能「道路」正式上线。用你自己的话设定目标，Shalem为你构建七天妥拉·塔木德·哈西德传统智慧之旅，每天一份内省带你一步步走向它。每株小草都有天使俯身低语：成长。"
+      },
+      "ru": {
+        "releaseNotes": "Path уже здесь.\nСформулируй цель своими словами — «быть терпеливее с детьми», «вернуться к Шаббату», всё, к чему ты хочешь идти. Shalem построит вокруг неё семидневный Путь еврейской мудрости. Каждое утро приходит история, выбранная для твоего пути, вместе с тремя воплощёнными практиками (Echo, Naming, Walking). День за днём, отмеченные ивритскими буквами от א до ז, мудрость приближает тебя на шаг к тому, что важно.\nShare остаётся здесь для настоящего момента — голосовой или текстовый ввод, одно размышление, три дня практик. Path — для того, к чему ты идёшь в течение семи дней.\nПлюс улучшения производительности и мелкие доработки по всему приложению.",
+        "promoText": "Новое: Путь уже здесь. Поставь цель — Шалем создаёт 7-дневное путешествие с мудростью Торы, Талмуда и хасидской традиции. Одно размышление за раз."
+      },
+      "en-US": {
+        "releaseNotes": "Path is here.\n\nSet a goal in your own words — \"be more patient with my kids,\" \"reconnect to Shabbat,\" anything you want to walk toward. Shalem will build a seven-day Path of Jewish wisdom around it. Each morning, one story chosen for your journey arrives, paired with three embodied practices (Echo, Naming, Walking). Day by day, marked with Hebrew letters from א to ז, the wisdom takes you one step closer to what matters.\n\nShare is still here for the present moment — voice or text input, one reflection, three days of practices. Path is for what you're walking toward over seven days.\n\nPlus performance improvements and small refinements throughout.",
+        "promoText": "New: The Path feature is here. Set a goal — Shalem builds a 7-day journey of Torah, Talmud, and Hasidic wisdom walking you toward it. One reflection at a time."
+      },
+      "he": {
+        "releaseNotes": "Path כאן.\n‏הגדירו מטרה במילים שלכם — \"להיות סבלני יותר עם הילדים\", \"להתחבר מחדש לשבת\", כל דבר שאליו אתם רוצים ללכת. Shalem יבנה סביבה מסע של שבעה ימים של חוכמה יהודית. בכל בוקר מגיע סיפור שנבחר עבור המסע שלכם, יחד עם שלוש תרגולים מגולמים (Echo, Naming, Walking). יום אחר יום, מסומנים באותיות עבריות מ-א ועד ז, החוכמה מקרבת אתכם צעד נוסף אל מה שחשוב.\n‏Share עדיין כאן עבור הרגע הנוכחי — קלט קולי או טקסט, השתקפות אחת, שלושה ימי תרגול. Path נועד למה שאליו אתם הולכים לאורך שבעה ימים.\nבנוסף, שיפורי ביצועים וליטושים קטנים בכל האפליקציה.\n\n"
+      },
+      "en-GB": {
+        "releaseNotes": "Path is here.\nSet a goal in your own words — \"be more patient with my kids,\" \"reconnect to Shabbat,\" anything you want to walk toward. Shalem will build a seven-day Path of Jewish wisdom around it. Each morning, one story chosen for your journey arrives, paired with three embodied practices (Echo, Naming, Walking). Day by day, marked with Hebrew letters from א to ז, the wisdom takes you one step closer to what matters.\nShare is still here for the present moment — voice or text input, one reflection, three days of practices. Path is for what you're walking towards over seven days.\nPlus performance improvements and small refinements throughout.",
+        "promoText": "New: the Path feature is here. Set a goal — Shalem builds a 7-day journey of Torah, Talmud, and Hasidic wisdom walking you toward it. One reflection at a time."
+      },
+      "fr-FR": {
+        "releaseNotes": "Path est arrivé.\nFixe un objectif avec tes propres mots — « être plus patient avec mes enfants », « me reconnecter au Shabbat », quoi que ce soit vers quoi tu veux cheminer. Shalem construira autour de cela un Chemin de sept jours de sagesse juive. Chaque matin, une histoire choisie pour ton parcours arrive, accompagnée de trois pratiques incarnées (Echo, Naming, Walking). Jour après jour, marqués par les lettres hébraïques de א à ז, la sagesse te rapproche d'un pas de ce qui compte.\nShare reste là pour l'instant présent — entrée vocale ou textuelle, une réflexion, trois jours de pratiques. Path est pour ce vers quoi tu chemines sur sept jours.\nPlus des améliorations de performance et de petites finitions partout dans l'app.",
+        "promoText": "Nouveau : le Chemin est arrivé. Fixe un objectif — Shalem te guide 7 jours avec la sagesse de la Torah, du Talmud et des traditions hassidiques."
+      },
+      "es-ES": {
+        "releaseNotes": "Path ya está aquí.\nDefine un objetivo con tus propias palabras: \"tener más paciencia con mis hijos\", \"reconectar con el Shabat\", lo que quieras buscar. Shalem construirá un Camino de siete días de sabiduría judía a su alrededor. Cada mañana llega una historia elegida para tu trayecto, junto con tres prácticas encarnadas (Echo, Naming, Walking). Día tras día, marcados con las letras hebreas de א a ז, la sabiduría te acerca un paso más a lo que importa.\nShare sigue aquí para el momento presente: entrada por voz o texto, una reflexión, tres días de prácticas. Path es para aquello hacia lo que caminas a lo largo de siete días.\nAdemás, mejoras de rendimiento y pequeños retoques en toda la app.",
+        "promoText": "Nuevo: el Camino llegó. Establece un objetivo — Shalem construye un viaje de 7 días de sabiduría de la Torá, Talmud y tradición jasídica. Una reflexión a la vez."
+      },
+      "it": {
+        "releaseNotes": "Path è qui.\nDefinisci un obiettivo con parole tue — \"essere più paziente con i miei figli\", \"riconnettermi allo Shabbat\", qualsiasi cosa verso cui vuoi camminare. Shalem costruirà un Cammino di sette giorni di saggezza ebraica attorno ad esso. Ogni mattina arriva una storia scelta per il tuo percorso, accompagnata da tre pratiche incarnate (Echo, Naming, Walking). Giorno dopo giorno, contrassegnati dalle lettere ebraiche da א a ז, la saggezza ti porta un passo più vicino a ciò che conta.\nShare è ancora qui per il momento presente — input vocale o testuale, una riflessione, tre giorni di pratiche. Path è per ciò verso cui stai camminando lungo sette giorni.\nIn più, miglioramenti delle prestazioni e piccole rifiniture in tutta l'app.",
+        "promoText": "Novità: il Cammino è arrivato. Imposta un obiettivo — Shalem costruisce un viaggio di 7 giorni di saggezza Torah, Talmud e chassidica. Una riflessione alla volta."
+      }
+    }
+  }
+}

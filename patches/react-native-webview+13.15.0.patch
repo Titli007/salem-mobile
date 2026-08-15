@@ -1,0 +1,17 @@
+diff --git a/node_modules/react-native-webview/apple/RNCWebViewImpl.m b/node_modules/react-native-webview/apple/RNCWebViewImpl.m
+index 7f5c24d..5cecf69 100644
+--- a/node_modules/react-native-webview/apple/RNCWebViewImpl.m
++++ b/node_modules/react-native-webview/apple/RNCWebViewImpl.m
+@@ -522,6 +522,12 @@ - (void)didMoveToWindow
+     _webView.menuItems = _menuItems;
+     _webView.suppressMenuItems = _suppressMenuItems;
+     _webView.scrollView.delegate = self;
++    // Shalem: deeper blue tint for the native editable text-selection on iOS
++    // (highlight + caret + handles). Darker than brand sky (#95DCFF) so the
++    // white selected text stays readable, since iOS draws the selection as a
++    // semi-transparent tint and ignores CSS ::selection for editable content.
++    // Only takes effect after a clean native rebuild that recompiles this Pod.
++    _webView.tintColor = [UIColor colorWithRed:46.0/255.0 green:123.0/255.0 blue:196.0/255.0 alpha:1.0];
+ #endif // !TARGET_OS_OSX
+     _webView.UIDelegate = self;
+     _webView.navigationDelegate = self;

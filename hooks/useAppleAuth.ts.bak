@@ -1,0 +1,109 @@
+import { useState, useCallback } from "react";
+import * as WebBrowser from "expo-web-browser";
+import * as Linking from "expo-linking";
+import { supabase } from "@/lib/supabase";
+import { Platform } from "react-native";
+import { useUserStore } from "@/stores/userStore";
+import { completeAuthentication } from "@/hooks/usePostAuthFlow";
+import * as AuthSession from "expo-auth-session";
+
+// Ensure auth sessions complete properly when app resumes
+WebBrowser.maybeCompleteAuthSession();
+
+type AppleAuthMode = "login" | "signup";
+
+export function useAppleAuth() {
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    const signInWithApple = useCallback(async (options?: { mode?: AppleAuthMode }) => {
+        const mode: AppleAuthMode = options?.mode ?? "login";
+
+        if (Platform.OS !== "ios") {
+            setError("Apple Sign-In is only available on iOS.");
+            return;
+        }
+
+        const startTime = Date.now();
+        console.log(`[useAppleAuth] Starting Apple web OAuth flow (${mode})`);
+        setIsLoading(true);
+        setError(null);
+
+        try {
+            const redirectUrl = Linking.createURL("auth/callback");
+            console.log("[useAppleAuth] Using redirect URL", redirectUrl);
+
+            const { data, error: oauthError } = await supabase.auth.signInWithOAuth({
+                provider: "apple",
+                options: {
+                    redirectTo: redirectUrl,
+                    skipBrowserRedirect: true,
+                },
+            });
+
+            if (oauthError) {
+                throw oauthError;
+            }
+
+            if (!data?.url) {
+                throw new Error("Unable to start Apple sign-in flow. Missing authorization URL.");
+            }
+
+            console.log("[useAppleAuth] Opening Apple auth session");
+            const result = await WebBrowser.openAuthSessionAsync(data.url, redirectUrl);
+
+            if (result.type === "success" && result.url) {
+                const callbackUrl = new URL(result.url);
+                const hashParams = new URLSearchParams(callbackUrl.hash.substring(1));
+                const searchParams = new URLSearchParams(callbackUrl.search);
+
+                const accessToken = hashParams.get("access_token") ?? searchParams.get("access_token");
+                const refreshToken = hashParams.get("refresh_token") ?? searchParams.get("refresh_token");
+
+                if (!accessToken || !refreshToken) {
+                    console.warn("[useAppleAuth] Missing tokens in Apple callback", result.url);
+                    throw new Error("Apple sign-in did not return valid session tokens.");
+                }
+
+                console.log("[useAppleAuth] Setting Supabase session from Apple tokens");
+                const { error: sessionError } = await supabase.auth.setSession({
+                    access_token: accessToken,
+                    refresh_token: refreshToken,
+                });
+
+                if (sessionError) {
+                    throw sessionError;
+                }
+
+                // Immediately mark auth as completed to unblock navigation
+                completeAuthentication();
+                console.log(`[useAppleAuth] Apple web OAuth flow completed in ${Date.now() - startTime}ms`);
+            } else if (result.type === "cancel") {
+                console.log("[useAppleAuth] User cancelled Apple web OAuth");
+                useUserStore.getState().resetAuthFlow();
+                setError(null);
+            } else {
+                throw new Error("Apple sign-in was interrupted.");
+            }
+        } catch (err: any) {
+            console.error("[useAppleAuth] Apple web OAuth error:", err);
+            if (err?.code === "ERR_CANCELED") {
+                console.log("[useAppleAuth] Apple web OAuth cancelled by user");
+                useUserStore.getState().resetAuthFlow();
+                setError(null);
+            } else {
+                setError(err?.message || "Failed to sign in with Apple");
+                useUserStore.getState().resetAuthFlow();
+            }
+        } finally {
+            setIsLoading(false);
+        }
+    }, []);
+
+    return {
+        signInWithApple,
+        isLoading,
+        error,
+        isAvailable: Platform.OS === "ios",
+    };
+}
