@@ -1,0 +1,37 @@
+diff --git a/node_modules/expo-av/ios/EXAV/EXAudioSessionManager.m b/node_modules/expo-av/ios/EXAV/EXAudioSessionManager.m
+index 3e768d1..0a9facb 100644
+--- a/node_modules/expo-av/ios/EXAV/EXAudioSessionManager.m
++++ b/node_modules/expo-av/ios/EXAV/EXAudioSessionManager.m
+@@ -218,13 +218,18 @@ - (NSError *)_updateSessionConfiguration
+   // doubt look for another approach in a regression.
+   // See https://github.com/expo/expo/issues/15873
+   
++  // [patch expo-av] Upstream (expo#15873) stopped calling `setActive:NO` for
++  // performance, only flipping `_sessionIsActive` while leaving the real shared
++  // AVAudioSession ACTIVE in its last category (e.g. Playback, set by the
++  // onboarding voice screen). That session is then never released, which
++  // permanently starves SFSpeechRecognizer (expo-speech-recognition) — its
++  // audio engine ends at ~0ms. Restore real deactivation, with
++  // NotifyOthersOnDeactivation so the recognizer can take over the mic, whenever
++  // no expo-av module still needs the session active.
+   if (!shouldBeActive && _sessionIsActive) {
+-    _sessionIsActive = NO;
+-  }
+-  
+-  /*
+-  if (!shouldBeActive && _sessionIsActive) {
+-    [session setActive:NO error:&error];
++    [session setActive:NO
++           withOptions:AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation
++                 error:&error];
+     if (!error) {
+       _sessionIsActive = NO;
+     }
+@@ -233,7 +238,6 @@ - (NSError *)_updateSessionConfiguration
+   if (error) {
+     return error;
+   }
+-  */
+ 
+   if (!_activeCategory || ![category isEqualToString:_activeCategory] || options != _activeOptions) {
+     [session setCategory:category withOptions:options error:&error];

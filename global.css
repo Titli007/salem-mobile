@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom font definitions for NativeWind */
+@layer base {
+  .font-bricolage {
+    font-family: BricolageGrotesque-Regular;
+  }
+  .font-bricolage-medium {
+    font-family: BricolageGrotesque-Medium;
+  }
+  .font-bricolage-semibold {
+    font-family: BricolageGrotesque-SemiBold;
+  }
+  .font-bricolage-bold {
+    font-family: BricolageGrotesque-Bold;
+  }
+  .font-young-serif {
+    font-family: YoungSerif-Regular;
+  }
+}

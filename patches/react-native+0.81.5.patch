@@ -1,0 +1,20 @@
+diff --git a/node_modules/react-native/Libraries/Text/Text.js b/node_modules/react-native/Libraries/Text/Text.js
+index b08b8f3..6da26f6 100644
+--- a/node_modules/react-native/Libraries/Text/Text.js
++++ b/node_modules/react-native/Libraries/Text/Text.js
+@@ -76,6 +76,15 @@ const TextImpl: component(
+   ref?: React.RefSetter<TextForwardRef>,
+   ...TextProps,
+ }) => {
++  // patch-package: default a maxFontSizeMultiplier ceiling so the OS "Larger
++  // Text" / Dynamic Type setting can't scale raw <Text> unbounded and overflow
++  // layouts. Callers can still override per-Text. ResponsiveText opts out via
++  // allowFontScaling={false}, so it is unaffected. Cap mirrors the app's
++  // FONT_SCALE_CAP (constants/responsive.ts).
++  if (restProps.maxFontSizeMultiplier == null) {
++    restProps.maxFontSizeMultiplier = 1.2;
++  }
++
+   const _accessibilityLabel = ariaLabel ?? accessibilityLabel;
+ 
+   let _accessibilityState: ?TextProps['accessibilityState'] =

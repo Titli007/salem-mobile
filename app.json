@@ -1,0 +1,217 @@
+{
+  "expo": {
+    "name": "Shalem",
+    "slug": "neshama",
+    "version": "1.0.87",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "shalem",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "requireFullScreen": true,
+      "bundleIdentifier": "com.neshama.app",
+      "appleTeamId": "Y978KAP6Y9",
+      "buildNumber": "97",
+      "usesAppleSignIn": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "associatedDomains": [
+        "applinks:shalem.onelink.me"
+      ],
+      "entitlements": {
+        "com.apple.developer.networking.wifi-info": true
+      },
+      "infoPlist": {
+        "AppStoreID": "6759284656",
+        "NSSpeechRecognitionUsageDescription": "Allow Shalem to use speech recognition for voice check-ins.",
+        "NSMicrophoneUsageDescription": "Allow Shalem to use the microphone for voice check-ins.",
+        "NSPhotoLibraryUsageDescription": "Allow Shalem to access your photo library so you can attach a photo to a journal entry, such as a picture that reflects a meaningful moment or prayer.",
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "LSApplicationQueriesSchemes": [
+          "fb",
+          "instagram",
+          "twitter",
+          "tiktoksharesdk"
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#1C1F33"
+      },
+      "googleServicesFile": "./google-services.json",
+      "predictiveBackGestureEnabled": false,
+      "package": "com.zanlabs.shalem",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": false,
+          "data": [
+            {
+              "scheme": "shalem"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "shalem",
+              "host": "auth",
+              "pathPrefix": "/callback"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "shalem.onelink.me",
+              "pathPrefix": "/mETd"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "versionCode": 97,
+      "allowBackup": true,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true,
+          "faceIDPermission": "Allow $(PRODUCT_NAME) to access your Face ID biometric data."
+        }
+      ],
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://sentry.io/",
+          "project": "react-native",
+          "organization": "dipantan"
+        }
+      ],
+      [
+        "react-native-appsflyer",
+        {
+          "devKey": "XtobiAQhZPcXGgH7jRusw3",
+          "isDebug": false,
+          "onInstallConversionDataListener": true,
+          "onDeepLinkListener": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#E8B89D"
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow Shalem to use the microphone for voice check-ins.",
+          "speechRecognitionPermission": "Allow Shalem to use speech recognition for voice check-ins."
+        }
+      ],
+      "expo-audio",
+      "expo-av",
+      [
+        "react-native-bootsplash",
+        {
+          "logo": "./assets/images/bootsplash_logo_source.png",
+          "logoWidth": 180,
+          "background": "#1C1F33",
+          "assetsOutput": "./assets/bootsplash"
+        }
+      ],
+      [
+        "react-native-share",
+        {
+          "ios": [
+            "fb",
+            "instagram",
+            "twitter",
+            "tiktoksharesdk"
+          ],
+          "android": [
+            "com.facebook.katana",
+            "com.instagram.android",
+            "com.twitter.android",
+            "com.zhiliaoapp.musically"
+          ],
+          "enableBase64ShareAndroid": true
+        }
+      ],
+      "expo-apple-authentication",
+      "expo-font",
+      "expo-asset",
+      "@sentry/react-native",
+      "expo-localization",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraAndroidManifestAttributes": {
+              "xmlns:tools": "http://schemas.android.com/tools"
+            },
+            "allowBackup": false
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/4a924617-05b2-4834-beb6-053c3f240440"
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "4a924617-05b2-4834-beb6-053c3f240440"
+      }
+    },
+    "owner": "neshama"
+  }
+}

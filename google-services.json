@@ -1,0 +1,97 @@
+{
+  "project_info": {
+    "project_number": "468197111984",
+    "project_id": "neshama-eaeeb",
+    "storage_bucket": "neshama-eaeeb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:468197111984:android:5b039e36150e9618206375",
+        "android_client_info": {
+          "package_name": "com.neshama.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "468197111984-sbsj1g0hi2daha23lt4mekp8tttahgol.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEYxAtAVOiMPCwlbn4uxUdI5MlQrzJoJs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "468197111984-sbsj1g0hi2daha23lt4mekp8tttahgol.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:468197111984:android:7762cd216ef003e1206375",
+        "android_client_info": {
+          "package_name": "com.neshama.app.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "468197111984-sbsj1g0hi2daha23lt4mekp8tttahgol.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEYxAtAVOiMPCwlbn4uxUdI5MlQrzJoJs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "468197111984-sbsj1g0hi2daha23lt4mekp8tttahgol.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:468197111984:android:b5b4160d7516a965206375",
+        "android_client_info": {
+          "package_name": "com.zanlabs.shalem"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "468197111984-sbsj1g0hi2daha23lt4mekp8tttahgol.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEYxAtAVOiMPCwlbn4uxUdI5MlQrzJoJs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "468197111984-sbsj1g0hi2daha23lt4mekp8tttahgol.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
