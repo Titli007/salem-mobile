@@ -197,21 +197,18 @@
     "experiments": {
       "typedRoutes": true
     },
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "runtimeVersion": "1.0.88",
     "updates": {
       "enabled": true,
       "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0,
-      "url": "https://u.expo.dev/4a924617-05b2-4834-beb6-053c3f240440"
+      "fallbackToCacheTimeout": 0
     },
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "4a924617-05b2-4834-beb6-053c3f240440"
+        "projectId": "f4a51768-a080-412b-ba61-ad6ddfbc49cc"
       }
     },
-    "owner": "neshama"
+    "owner": "ananya1231s-team"
   }
 }

@@ -424,6 +424,41 @@ export default function PaywallPricingScreen() {
             <View style={{ marginBottom: 20 }} />
           )}
 
+          {/* Demo Section - Ananya-build-check */}
+          <Pressable
+            style={({ pressed }) => ({
+              borderRadius: 16,
+              marginVertical: 12,
+              borderWidth: 1,
+              borderColor: "#FFC479",
+              overflow: "hidden",
+              opacity: pressed ? 0.8 : 1,
+            })}
+            onPress={() => {
+              console.log("Ananya-build-check clicked!");
+            }}
+          >
+            <ImageBackground
+              source={require("@/assets/images/spark_spark_bg.png")}
+              style={{
+                paddingVertical: 24,
+                paddingHorizontal: 20,
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: 80,
+                margin:30
+              }}
+              resizeMode="stretch"
+            >
+              <ResponsiveText
+                size="xlarge"
+                className="text-dark font-bricolage-semibold text-center"
+              >
+                Build check-Ananya
+              </ResponsiveText>
+            </ImageBackground>
+          </Pressable>
+
           {/* Description Card */}
           <View
             className="bg-night items-center justify-center"

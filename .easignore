@@ -1,2 +1,8 @@
 .env
 .env.production
+node_modules/
+android/
+ios/
+.expo/
+dist/
+web-build/

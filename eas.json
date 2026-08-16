@@ -24,6 +24,22 @@
       "env": {
         "APP_VARIANT": "shalem"
       }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": false
+      },
+      "env": {
+        "APP_VARIANT": "shalem",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://zntiszzmvbebkbvaovpa.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpudGlzenptdmJlYmtidmFvdnBhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY3OTcxMzEsImV4cCI6MjEwMjM3MzEzMX0.cT4WxNaYWt8RNNhF6ChlVDC7zbIUvWxrwM5omeCoL-c",
+        "EXPO_PUBLIC_ENV": "development",
+        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
+      }
     }
   },
   "submit": {
