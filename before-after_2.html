@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root{--dark:#1C1F33;--night:#252941;--light:#F4F6FF;--peach:#FFC479;--sky:#95DCFF;--gray:#9E9E9E}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#EFEDE8;font-family:'Bricolage Grotesque',system-ui,sans-serif;padding:56px 40px 80px;color:#1C1F33}
+  h1{font-family:'Young Serif',Georgia,serif;font-size:38px;margin-bottom:8px}
+  .sub{color:#5b5b5b;font-size:15px;margin-bottom:44px;max-width:760px;line-height:1.5}
+  .row{display:flex;gap:56px;align-items:flex-start;margin-bottom:64px;flex-wrap:wrap}
+  .case{margin-bottom:12px}
+  .caseTitle{font-family:'Young Serif',Georgia,serif;font-size:24px;margin-bottom:6px}
+  .caseNote{color:#5b5b5b;font-size:14px;margin-bottom:24px;max-width:900px;line-height:1.55}
+  .label{font-size:11px;letter-spacing:.18em;font-weight:700;margin-bottom:12px;text-transform:uppercase}
+  .before .label{color:#B4483F}
+  .after .label{color:#2E7D57}
+  .phone{width:300px;height:620px;background:var(--dark);border-radius:38px;padding:16px 18px;position:relative;
+         box-shadow:0 18px 44px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden}
+  .notch{width:78px;height:22px;background:#000;border-radius:14px;margin:2px auto 14px}
+  .status{position:absolute;top:14px;left:22px;font-size:11px;color:var(--light);font-weight:600}
+  .status.r{left:auto;right:22px}
+  .h1s{font-family:'Young Serif',Georgia,serif;color:var(--peach);font-size:22px;line-height:1.15;margin-bottom:6px}
+  .p{color:var(--light);font-size:12.5px;line-height:1.5}
+  .muted{color:rgba(244,246,255,.6)}
+  .card{background:var(--night);border-radius:16px;padding:13px 15px;margin-bottom:9px}
+  .cardT{font-family:'Young Serif',Georgia,serif;font-size:14px;color:var(--light);margin-bottom:4px;text-align:center}
+  .cardB{font-size:10.5px;color:rgba(244,246,255,.72);line-height:1.45;text-align:center}
+  .btn{background:var(--sky);color:#1C1F33;border-radius:26px;padding:12px;text-align:center;font-weight:700;font-size:13.5px}
+  .btnP{background:var(--peach);color:#1C1F33;border-radius:26px;padding:12px;text-align:center;font-weight:700;font-size:13.5px}
+  .bullets{background:var(--night);border-radius:16px;padding:6px 15px;margin:12px 0}
+  .b{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);display:flex;gap:9px}
+  .b:last-child{border-bottom:none}
+  .dot{color:var(--peach);font-size:14px;line-height:1.1}
+  .bT{font-family:'Young Serif',Georgia,serif;font-size:13px;color:var(--light)}
+  .bS{font-size:10.5px;color:rgba(244,246,255,.6);margin-top:2px;line-height:1.4}
+  .note{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:11px 13px;font-size:10.5px;
+        color:rgba(244,246,255,.82);line-height:1.5}
+  .back{width:26px;height:26px;border-radius:50%;background:#fff;color:#1C1F33;display:flex;
+        align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-bottom:14px}
+  .spacer{flex:1}
+  .upsell{background:rgba(255,255,255,.045);border-radius:16px;padding:13px 15px;margin:12px 0;text-align:center}
+  .upsellT{font-size:11px;color:rgba(244,246,255,.75);line-height:1.5}
+  .avail{font-size:9.5px;color:rgba(244,246,255,.45);margin-top:6px}
+  .orb{width:74px;height:74px;border-radius:50%;margin:16px auto;
+       background:radial-gradient(circle at 42% 38%,#FFE9C2,#FFC479 46%,#95DCFF 100%)}
+  .queue{background:var(--night);border-radius:14px;padding:12px;text-align:center;margin-top:8px}
+  .strike{position:relative}
+  .strike:after{content:'';position:absolute;left:-4px;right:-4px;top:52%;height:2px;background:#B4483F;opacity:.85}
+  .tag{display:inline-block;background:#B4483F;color:#fff;font-size:9px;font-weight:700;letter-spacing:.1em;
+       padding:3px 7px;border-radius:5px;margin-left:8px;vertical-align:middle}
+  .tagG{background:#2E7D57}
+  .gone{border:2px dashed rgba(180,72,63,.5);border-radius:16px;padding:16px;text-align:center;
+        color:#B4483F;font-size:11px;font-weight:600;margin:12px 0;background:rgba(180,72,63,.06)}
+  .legend{background:#fff;border-radius:14px;padding:20px 24px;margin-bottom:44px;max-width:900px;
+          font-size:13.5px;line-height:1.7;border:1px solid #e2e0da}
+  .legend b{font-family:'Young Serif',Georgia,serif;font-weight:400}
+</style></head><body>
+
+<h1>Shalem — before &amp; after</h1>
+<div class="sub">What changes on screen when reflections become immediate (up to 3/day), practices arrive with the story, and 7 Days of Light is switched off. Red = removed or now false. Green = replacement.</div>
+
+<div class="legend">
+  <b>The three product facts driving every change:</b><br>
+  1 · Reflections arrive immediately, up to three a day — there is no wait to explain.<br>
+  2 · Three guided practices arrive <i>with</i> the story, not staggered over three days.<br>
+  3 · 7 Days of Light sold "24 hours instead of 3 days" — it has nothing left to sell.
+</div>
+
+<!-- CASE 1 -->
+<div class="case">
+  <div class="caseTitle">1 · Share queued — the screen your reviewer photographed</div>
+  <div class="caseNote">Two sharings became a six-day wait, and the offer to remove that wait sat directly beneath it. Removing the upsell doesn't leave a hole — the whole waiting apparatus goes with it.</div>
+</div>
+<div class="row">
+  <div class="before">
+    <div class="label">Before</div>
+    <div class="phone">
+      <div class="status">10:53</div><div class="status r">▮▮▮</div>
+      <div class="notch"></div>
+      <div class="p" style="text-align:center;font-weight:600;margin-bottom:10px">Share</div>
+      <div class="card" style="text-align:center"><div class="cardT" style="color:var(--peach)">Your sharing has been added to the queue</div></div>
+      <div class="orb"></div>
+      <div class="upsell">
+        <div class="upsellT">Some weeks are heavier.<br>When 3 days feels too long to wait, bring the stories closer. For 7 days, your reflections arrive within 24 hours.</div>
+        <div class="avail">Available with subscription</div>
+      </div>
+      <div class="queue"><div class="p">You have 2 sharings waiting.</div><div class="p muted" style="margin-top:3px">Your reflection arrives in 6 days.</div></div>
+      <div class="spacer"></div>
+      <div class="btn">Notify me when it's ready</div>
+    </div>
+  </div>
+  <div class="after">
+    <div class="label">After</div>
+    <div class="phone">
+      <div class="status">10:53</div><div class="status r">▮▮▮</div>
+      <div class="notch"></div>
+      <div class="p" style="text-align:center;font-weight:600;margin-bottom:10px">Share</div>
+      <div class="card" style="text-align:center"><div class="cardT" style="color:var(--peach)">Your reflection is being written</div></div>
+      <div class="orb"></div>
+      <div class="queue"><div class="p">It'll be here in a moment.</div></div>
+      <div class="spacer"></div>
+      <div class="btn">Back to home</div>
+    </div>
+  </div>
+  <div style="max-width:250px;padding-top:44px">
+    <div style="font-size:13px;line-height:1.7;color:#444">
+      <b style="color:#B4483F">Removed:</b> the boost upsell, the queue count, the countdown, and "Notify me when it's ready."<br><br>
+      <b style="color:#2E7D57">Result:</b> a shorter, calmer screen. Nothing to explain because nothing is withheld.
+    </div>
+  </div>
+</div>
+
+<!-- CASE 2 -->
+<div class="case">
+  <div class="caseTitle">2 · How Shalem Works — onboarding</div>
+  <div class="caseNote">Only the middle card changes. "Three-Day Rhythm" states a number that stops being true — and a name without a number never has to change again.</div>
+</div>
+<div class="row">
+  <div class="before">
+    <div class="label">Before</div>
+    <div class="phone">
+      <div class="status">10:55</div><div class="status r">▮▮▮</div>
+      <div class="notch"></div>
+      <div class="h1s" style="font-size:24px">How Shalem Works</div>
+      <div class="p muted" style="margin-bottom:20px">Two ways to walk. Both are yours.</div>
+      <div class="card"><div class="cardT">Your Path</div><div class="cardB">A 7-day arc on what you're walking toward. One story each day, three guided practices to carry it forward. Optional — set one anytime.</div></div>
+      <div class="card" style="outline:2px solid #B4483F"><div class="cardT strike">The Three-Day Rhythm</div><div class="cardB">Share what's on your heart. Receive a personalized reflection and three guided practices over three days.</div></div>
+      <div class="card"><div class="cardT">1,278 Stories</div><div class="cardB">Drawn from Torah, Talmud, Midrash, and Hasidic tradition. Listen in four narrated voices.</div></div>
+      <div class="spacer"></div>
+      <div class="p muted" style="text-align:center;margin-bottom:10px;font-size:11px">Your journey begins when you share what's on your heart.</div>
+      <div class="btn">Continue to begin</div>
+    </div>
+  </div>
+  <div class="after">
+    <div class="label">After</div>
+    <div class="phone">
+      <div class="status">10:55</div><div class="status r">▮▮▮</div>
+      <div class="notch"></div>
+      <div class="h1s" style="font-size:24px">How Shalem Works</div>
+      <div class="p muted" style="margin-bottom:20px">Two ways to walk. Both are yours.</div>
+      <div class="card"><div class="cardT">Your Path</div><div class="cardB">A 7-day arc on what you're walking toward. One story each day, three guided practices to carry it forward. Optional — set one anytime.</div></div>
+      <div class="card" style="outline:2px solid #2E7D57"><div class="cardT">Your Rhythm</div><div class="cardB">Share what's on your heart. A personalized reflection comes back with three guided practices to carry it — up to three times a day, whenever you need them.</div></div>
+      <div class="card"><div class="cardT">1,278 Stories</div><div class="cardB">Drawn from Torah, Talmud, Midrash, and Hasidic tradition. Listen in four narrated voices.</div></div>
+      <div class="spacer"></div>
+      <div class="p muted" style="text-align:center;margin-bottom:10px;font-size:11px">Your journey begins when you share what's on your heart.</div>
+      <div class="btn">Continue to begin</div>
+    </div>
+  </div>
+  <div style="max-width:250px;padding-top:44px">
+    <div style="font-size:13px;line-height:1.7;color:#444">
+      Cards 1 and 3 are untouched — both still true.<br><br>
+      <b>"Your Rhythm"</b> keeps the word you've built equity in and drops the number that broke.
+    </div>
+  </div>
+</div>
+
+<!-- CASE 3 -->
+<div class="case">
+  <div class="caseTitle">3 · If you cancel today</div>
+  <div class="caseNote">The current list contradicts itself — "Daily reflections" above "Through the Three-Day Rhythm" — and one bullet sells a feature being switched off. Removing it leaves no gap: practices step up from a subtitle to a benefit.</div>
+</div>
+<div class="row">
+  <div class="before">
+    <div class="label">Before</div>
+    <div class="phone">
+      <div class="status">10:53</div><div class="status r">▮▮▮</div>
+      <div class="notch"></div>
+      <div class="back">‹</div>
+      <div class="h1s">If you cancel today</div>
+      <div class="p" style="margin-bottom:4px">You keep full access until <span style="color:var(--peach);font-weight:700">August 10</span>. After that, these pause:</div>
+      <div class="bullets">
+        <div class="b"><span class="dot">•</span><div><div class="bT strike">Daily reflections</div><div class="bS">Through the Three-Day Rhythm</div></div></div>
+        <div class="b"><span class="dot">•</span><div><div class="bT strike">7 Days of Light</div><div class="bS">The accelerated practice</div></div></div>
+        <div class="b"><span class="dot">•</span><div><div class="bT">Four narrated voices</div><div class="bS">Across all 1,278 stories</div></div></div>
+      </div>
+      <div class="note">Your reflections stay saved, and you can still open and re-read everything you wrote. Nothing is deleted — it's all here whenever you return.</div>
+      <div class="spacer"></div>
+      <div class="btn">Keep my subscription</div>
+      <div style="text-align:center;color:var(--sky);font-size:12.5px;font-weight:700;margin-top:11px">Cancel anyway</div>
+    </div>
+  </div>
+  <div class="after">
+    <div class="label">After</div>
+    <div class="phone">
+      <div class="status">10:53</div><div class="status r">▮▮▮</div>
+      <div class="notch"></div>
+      <div class="back">‹</div>
+      <div class="h1s">If you cancel today</div>
+      <div class="p" style="margin-bottom:4px">You keep full access until <span style="color:var(--peach);font-weight:700">August 10</span>. After that, these pause:</div>
+      <div class="bullets">
+        <div class="b"><span class="dot">•</span><div><div class="bT">Your reflections</div><div class="bS">Up to three a day, whenever you need them</div></div></div>
+        <div class="b"><span class="dot">•</span><div><div class="bT">Your practices</div><div class="bS">Three guided practices with every reflection</div></div></div>
+        <div class="b"><span class="dot">•</span><div><div class="bT">Four narrated voices</div><div class="bS">Full narration across all 1,278 stories</div></div></div>
+      </div>
+      <div class="note">Your reflections stay saved, and you can still open and re-read everything you wrote. Nothing is deleted — it's all here whenever you return.</div>
+      <div class="spacer"></div>
+      <div class="btn">Keep my subscription</div>
+      <div style="text-align:center;color:var(--sky);font-size:12.5px;font-weight:700;margin-top:11px">Cancel anyway</div>
+    </div>
+  </div>
+  <div style="max-width:250px;padding-top:44px">
+    <div style="font-size:13px;line-height:1.7;color:#444">
+      Still three bullets — the layout doesn't move.<br><br>
+      Practices were buried in a subtitle. A member now gets <b>three with every reflection</b>, so they've earned a line.
+    </div>
+  </div>
+</div>
+
+<!-- CASE 4 -->
+<div class="case">
+  <div class="caseTitle">4 · Home — boost indicator and paywall bullet</div>
+  <div class="caseNote">Two places the boost appears outside its own screens. Both simply disappear; neither leaves a layout gap.</div>
+</div>
+<div class="row">
+  <div class="before">
+    <div class="label">Before</div>
+    <div class="phone">
+      <div class="status">9:41</div><div class="status r">▮▮▮</div>
+      <div class="notch"></div>
+      <div class="p" style="font-size:11px;color:rgba(244,246,255,.55)">Welcome,</div>
+      <div class="h1s" style="font-size:25px;color:var(--light);margin-bottom:14px">demo</div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;outline:2px solid #B4483F">
+        <div style="text-align:left"><div style="font-size:9px;letter-spacing:.14em;color:var(--peach);font-weight:700">7 DAYS OF LIGHT · DAY 3</div>
+        <div class="bS" style="margin-top:3px">Reflections within 24h</div></div>
+        <div style="background:rgba(149,220,255,.16);color:var(--sky);font-size:9.5px;font-weight:700;padding:5px 9px;border-radius:12px">END EARLY</div>
+      </div>
+      <div class="card" style="background:linear-gradient(120deg,#FFE1B0,#E8CBE8);padding:22px 15px">
+        <div style="font-family:'Young Serif',Georgia,serif;color:#1C1F33;font-size:16px;text-align:center">Return to your wholeness</div></div>
+      <div style="display:flex;gap:9px;margin-top:4px">
+        <div style="flex:1;border:1px solid var(--peach);border-radius:22px;padding:9px;text-align:center;color:var(--peach);font-size:11.5px;font-weight:600">Check in</div>
+        <div style="flex:1;border:1px solid var(--peach);border-radius:22px;padding:9px;text-align:center;color:var(--peach);font-size:11.5px;font-weight:600">Share</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="bS" style="text-align:center">Home · Check-in · Practices · Reflections · Journal</div>
+    </div>
+  </div>
+  <div class="after">
+    <div class="label">After</div>
+    <div class="phone">
+      <div class="status">9:41</div><div class="status r">▮▮▮</div>
+      <div class="notch"></div>
+      <div class="p" style="font-size:11px;color:rgba(244,246,255,.55)">Welcome,</div>
+      <div class="h1s" style="font-size:25px;color:var(--light);margin-bottom:14px">demo</div>
+      <div class="card" style="background:linear-gradient(120deg,#FFE1B0,#E8CBE8);padding:22px 15px">
+        <div style="font-family:'Young Serif',Georgia,serif;color:#1C1F33;font-size:16px;text-align:center">Return to your wholeness</div></div>
+      <div style="display:flex;gap:9px;margin-top:4px">
+        <div style="flex:1;border:1px solid var(--peach);border-radius:22px;padding:9px;text-align:center;color:var(--peach);font-size:11.5px;font-weight:600">Check in</div>
+        <div style="flex:1;border:1px solid var(--peach);border-radius:22px;padding:9px;text-align:center;color:var(--peach);font-size:11.5px;font-weight:600">Share</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="bS" style="text-align:center">Home · Check-in · Practices · Reflections · Journal</div>
+    </div>
+  </div>
+  <div style="max-width:250px;padding-top:44px">
+    <div style="font-size:13px;line-height:1.7;color:#444">
+      The boost strip only ever rendered while a boost was running, so it disappears on its own once none can start.<br><br>
+      <b>Also gone:</b> the paywall bullet "Full access to Path, Rhythm, and 7 Days of Light" → "Full access to your Path, your reflections, and every story."
+    </div>
+  </div>
+</div>
+
+<!-- CASE 5 -->
+<div class="case">
+  <div class="caseTitle">5 · Screens that render for nobody</div>
+  <div class="caseNote">Leave the code in place, change nothing, revisit if 7 Days of Light is redefined. The one exception is BoostQueuedInfo.tsx — imported nowhere, always dead, delete it.</div>
+</div>
+<div class="row">
+  <div class="before">
+    <div class="label">Before — still shipping</div>
+    <div class="phone" style="height:420px;justify-content:center">
+      <div class="status">9:41</div><div class="status r">▮▮▮</div>
+      <div class="card" style="padding:22px 18px">
+        <div class="h1s" style="text-align:center;font-size:19px;margin-bottom:10px">Begin 7 Days of Light?</div>
+        <div class="cardB" style="margin-bottom:16px">For 7 days, your story reflections arrive within 24 hours instead of 3 days. Use this when life feels heavier and you need wisdom sooner.</div>
+        <div class="btn">Begin</div>
+        <div style="text-align:center;color:var(--sky);font-size:12px;font-weight:700;margin-top:10px">Cancel</div>
+      </div>
+    </div>
+  </div>
+  <div class="after">
+    <div class="label">After — unreachable</div>
+    <div class="phone" style="height:420px;justify-content:center">
+      <div class="status">9:41</div><div class="status r">▮▮▮</div>
+      <div class="gone">This modal no longer renders.<br>check-boost-status returns canActivate: false<br>— nothing can start a boost.</div>
+    </div>
+  </div>
+  <div style="max-width:250px;padding-top:44px">
+    <div style="font-size:13px;line-height:1.7;color:#444">
+      Dormant, not deleted: <b>BoostActiveBadge · BoostOfferActions · BoostOfferText · BoostUpsellSection · HomeBoostIndicator</b> and both activation modals.<br><br>
+      <b style="color:#B4483F">Delete:</b> BoostQueuedInfo.tsx.
+    </div>
+  </div>
+</div>
+
+</body></html>

@@ -23,7 +23,7 @@ export function HomeBoostIndicator({
   const handleEndBoost = () => {
     Alert.alert(
       "End 7 Days of Light?",
-      "Your reflections will return to the usual 3-day rhythm. You can activate this again in 30 days.",
+      "Your reflections will return to your Rhythm. You can activate this again in 30 days.",
       [
         {
           text: "Cancel",
@@ -47,7 +47,7 @@ export function HomeBoostIndicator({
                 onBoostEnded();
                 Alert.alert(
                   "Boost Ended",
-                  "Your reflections will return to the usual 3-day rhythm."
+                  "Your reflections will return to your Rhythm."
                 );
               } else {
                 Alert.alert("Error", result.error || "Could not end boost. Please try again.");

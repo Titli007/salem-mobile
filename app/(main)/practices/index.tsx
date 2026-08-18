@@ -709,7 +709,7 @@ export default function PracticesScreen() {
                 No practices yet
               </ResponsiveText>
               <ResponsiveText size="body" className="text-light/50 text-center font-bricolage">
-                Complete a sharing to start your first 3-day practice journey.
+                Complete a sharing to start your first practice journey.
               </ResponsiveText>
             </View>
           </View>

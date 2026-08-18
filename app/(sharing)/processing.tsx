@@ -539,47 +539,19 @@ export default function ProcessingScreen() {
 
         {/* Status Text Block */}
         {isQueueView ? (
-          // QUEUED STATE - Show user-type-specific queue view
-          (() => {
-            if (isLockBoostLoading || !userType) {
-              return <ProcessingStatusText isReady={false} isLoading={true} />;
-            }
-
-            const remainingCopy = !hasLockBoostError && lockBoostStatus?.queuedReflectionDueIn
-              ? `Your reflection arrives in ${lockBoostStatus.queuedReflectionDueIn}.`
-              : !hasLockBoostError && lockBoostStatus?.queuedReflectionDueAt
-                ? `Reflection due at ${lockBoostStatus.queuedReflectionDueAt}.`
-                : !hasLockBoostError && lockBoostStatus?.lockInExpiresIn
-                  ? `Lock lifts in ${lockBoostStatus.lockInExpiresIn}.`
-                  : `Your reflection arrives in ${formatRemainingTime(lockState.remainingMs)}.`;
-
-            switch (userType) {
-              case "boostActive":
-                return FEATURE_FLAGS.SEVEN_DAYS_OF_LIGHT ? (
-                  <BoostActiveQueueView
-                    queuedCount={Math.max(1, lockState.queuedCount || 0)}
-                    boostDay={boostDay}
-                    remainingText={remainingCopy}
-                  />
-                ) : (
-                  <RegularUserQueueView queuedCount={lockState.queuedCount} remainingText={remainingCopy} />
-                );
-              case "boostExpired":
-                return <BoostExpiredQueueView queuedCount={lockState.queuedCount} remainingText={remainingCopy} />;
-              case "trial":
-                return <TrialUserQueueView queuedCount={lockState.queuedCount} remainingText={remainingCopy} />;
-              case "regular":
-              default:
-                return (
-                  <RegularUserQueueView
-                    queuedCount={lockState.queuedCount}
-                    remainingText={remainingCopy}
-                    showUpsell={true}
-                    isActivatingBoost={isActivatingBoost}
-                  />
-                );
-            }
-          })()
+          <View
+            className="rounded-3xl px-5 py-4 w-full"
+            style={{
+              backgroundColor: "#252941",
+            }}
+          >
+            <ResponsiveText
+              size="body"
+              className="text-light font-bricolage text-center"
+            >
+              It’ll be here in a moment.
+            </ResponsiveText>
+          </View>
         ) : isRealtimeComplete ? (
           // READY STATE - Reflection complete
           <ProcessingStatusText isReady={true} isLoading={false} />
@@ -596,29 +568,15 @@ export default function ProcessingScreen() {
             {/* Action Buttons */}
             {!isFirstShare && (
               <>
-                {/* Regular user in queued state: show two buttons */}
-                {userType === "regular" && processingType === "queued" && !loadingStatus && !isCurrentlyProcessing ? (
-                  <>
-                    <Button
-                      onPress={handleNotifyMe}
-                      className="mb-4"
-                      disabled={isActivatingBoost || isRequestingNotify}
-                      loading={isRequestingNotify}
-                      variant="primary"
-                      color="peach"
-                    >
-                      Notify me when it's ready
-                    </Button>
-                    <Button
-                      onPress={handleConfirmActivateBoost}
-                      className="mb-4"
-                      disabled={isActivatingBoost}
-                      variant="secondary"
-                      color="sky"
-                    >
-                      {isActivatingBoost ? "Activating..." : "Begin 7 Days of Light"}
-                    </Button>
-                  </>
+                {processingType === "queued" ? (
+                  <Button
+                    onPress={handleGoHome}
+                    className="mb-4"
+                    variant="secondary"
+                    color="sky"
+                  >
+                    Back to home
+                  </Button>
                 ) : (
                   <Button
                     onPress={
@@ -626,9 +584,7 @@ export default function ProcessingScreen() {
                         ? undefined
                         : isRealtimeComplete
                           ? handleGoToReflection
-                          : processingType === "queued"
-                            ? handleNotifyMe
-                            : handleGoHome
+                          : handleGoHome
                     }
                     className="mb-4"
                     disabled={blockedByProcessing}
@@ -637,9 +593,7 @@ export default function ProcessingScreen() {
                       ? "Processing..."
                       : isRealtimeComplete
                         ? "Go to reflection"
-                        : processingType === "queued"
-                          ? "Notify me when it's ready"
-                          : "Go home"
+                        : "Go home"
                     }
                   </Button>
                 )}

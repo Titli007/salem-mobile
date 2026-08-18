@@ -26,8 +26,7 @@ export function BoostUpsellSection({ showSubscriptionNote = false, applyOpacity 
         }}
       >
         <ResponsiveText size="body" className="text-peach">Some weeks are heavier.{"\n"}</ResponsiveText>
-        When 3 days feels too long to wait, bring the stories closer.
-        For 7 days, your reflections arrive within 24 hours.
+        With your subscription, your reflections are processed immediately — up to three times a day, whenever you need them.
       </ResponsiveText>
       <ResponsiveText size="body" className="text-light/70 text-center opacity-50 mt-2">
         {showSubscriptionNote && "Available with subscription"}

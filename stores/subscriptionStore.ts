@@ -78,6 +78,7 @@ interface SubscriptionState {
    * ("you already have a pending purchase") rather than a stale store flag.
    */
   inFlightPendingPurchase: boolean;
+  isBackdoorActive: boolean;
 
   // Actions
   fetchOfferings: () => Promise<void>;
@@ -148,9 +149,14 @@ export const useSubscriptionStore = create<SubscriptionState>()(
       realtimeChannel: null,
       realtimeUserId: null,
       inFlightPendingPurchase: false,
+      isBackdoorActive: false,
 
       // Fetch available offerings
       fetchOfferings: async () => {
+        if (get().isBackdoorActive) {
+          console.log("[SubscriptionStore] Backdoor is active, skipping fetchOfferings.");
+          return;
+        }
         set({ isLoading: true, error: null });
         try {
           const offerings = await subscriptionService.getOfferings();
@@ -318,6 +324,10 @@ export const useSubscriptionStore = create<SubscriptionState>()(
 
       // Restore purchases
       restore: async (userId: string) => {
+        if (get().isBackdoorActive) {
+          console.log("[SubscriptionStore] Backdoor is active, skipping restore.");
+          return false;
+        }
         set({ isLoading: true, error: null });
         try {
           const customerInfo = await subscriptionService.restorePurchases();
@@ -346,6 +356,10 @@ export const useSubscriptionStore = create<SubscriptionState>()(
 
       // Refresh customer info
       refresh: async () => {
+        if (get().isBackdoorActive) {
+          console.log("[SubscriptionStore] Backdoor is active, skipping refresh.");
+          return;
+        }
         set({ isLoading: true });
         try {
           const customerInfo = await subscriptionService.getCustomerInfo();
@@ -359,6 +373,11 @@ export const useSubscriptionStore = create<SubscriptionState>()(
       },
 
       refreshBackendStatus: async (force = false) => {
+        if (get().isBackdoorActive) {
+          console.log("[SubscriptionStore] Backdoor is active, skipping refreshBackendStatus.");
+          set({ isBackendRefreshed: true });
+          return;
+        }
         set({ isLoading: true, error: null });
         try {
           const backendStatus = await subscriptionService.getBackendSubscriptionStatus({
@@ -370,7 +389,8 @@ export const useSubscriptionStore = create<SubscriptionState>()(
           const message =
             err instanceof Error ? err.message : "Backend subscription refresh failed";
           console.error("[SubscriptionStore] refreshBackendStatus error:", err);
-          set({ error: message, isLoading: false, isBackendRefreshed: false });
+          // Set isBackendRefreshed to true on failure so the UI is not blocked from rendering.
+          set({ error: message, isLoading: false, isBackendRefreshed: true });
         }
       },
 
@@ -417,6 +437,7 @@ export const useSubscriptionStore = create<SubscriptionState>()(
           realtimeChannel: null,
           realtimeUserId: null,
           inFlightPendingPurchase: false,
+          isBackdoorActive: false,
         });
       },
 
@@ -546,6 +567,7 @@ export const useSubscriptionStore = create<SubscriptionState>()(
 export const selectHasActiveSubscription = (
   state: SubscriptionState
 ): boolean => {
+  if (state.isBackdoorActive) return true;
   // 1. Check backend status (primary source of truth for features)
   if (state.backendStatus?.isValid === true) return true;
 

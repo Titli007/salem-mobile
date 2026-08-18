@@ -87,7 +87,7 @@ export default function PaywallScreen1() {
               </ResponsiveText>
             </View>
 
-            {/* Card 2 — The Three-Day Rhythm */}
+            {/* Card 2 — Your Rhythm */}
             <View className="bg-night rounded-[20px] px-5 py-4 items-center gap-2">
               <ResponsiveText
                 size="xlarge"
@@ -96,7 +96,7 @@ export default function PaywallScreen1() {
                   lineHeight: scale({ compact: 24, regular: 28, wide: 30 }),
                 }}
               >
-                The Three-Day Rhythm
+                Your Rhythm
               </ResponsiveText>
               <ResponsiveText
                 size="caption"
@@ -105,8 +105,7 @@ export default function PaywallScreen1() {
                   lineHeight: scale({ compact: 17, regular: 19, wide: 21 }),
                 }}
               >
-                Share what’s on your heart. Receive a personalized reflection
-                and three guided practices over three days.
+                Share what's on your heart. A personalized reflection comes back with three guided practices to carry it – up to three times a day, whenever you need them.
               </ResponsiveText>
             </View>
 

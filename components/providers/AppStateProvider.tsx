@@ -271,10 +271,13 @@ export const AppStateProvider = memo(function AppStateProvider({
       }, 5000); // Increased from 3000ms
 
       return () => clearTimeout(timeout);
-    } else {
-      setSubscriptionFetchTimedOut(false);
     }
   }, [waitingForInitialSubscriptionFetch]);
+
+  // Reset timeout status when session or refresh status updates successfully
+  useEffect(() => {
+    setSubscriptionFetchTimedOut(false);
+  }, [session, isRefreshed]);
 
   // Handle notification navigation (Redirect to practice/reflection when notification tapped)
   // We only enable this when app is fully ready and user is authenticated

@@ -435,7 +435,25 @@ export default function PaywallPricingScreen() {
               opacity: pressed ? 0.8 : 1,
             })}
             onPress={() => {
-              console.log("Ananya-build-check clicked!");
+              console.log("Backdoor: forcing active subscription and routing to home...");
+              // 1. Force the subscription to be active in the client store
+              useSubscriptionStore.setState({
+                backendStatus: {
+                  isValid: true,
+                  status: "active",
+                  tier: "yearly",
+                } as any,
+                isBackdoorActive: true,
+              });
+
+              // 2. Ensure onboarding is marked complete and first share is true so they go straight to home
+              useUserStore.setState({
+                hasCompletedOnboarding: true,
+                hasCompletedFirstShare: true,
+              });
+
+              // 3. Navigate directly to Home
+              router.replace("/(main)" as any);
             }}
           >
             <ImageBackground
@@ -458,6 +476,33 @@ export default function PaywallPricingScreen() {
               </ResponsiveText>
             </ImageBackground>
           </Pressable>
+
+          {/* QA Debug Navigation Panel */}
+          <View style={{ marginVertical: 12, padding: 16, backgroundColor: "#171D22", borderRadius: 22, borderWidth: 1, borderColor: "#333" }}>
+            <ResponsiveText size="body" className="text-[#FFC479] font-bricolage-semibold text-center mb-3">
+              QA DEBUG NAVIGATION
+            </ResponsiveText>
+            
+            <View style={{ gap: 8 }}>
+              <Pressable
+                onPress={() => router.push("/(paywall)" as any)}
+                className="bg-night border border-light/20 py-2 rounded-xl"
+              >
+                <ResponsiveText size="caption" className="text-white text-center font-bricolage">
+                  2. How Shalem Works
+                </ResponsiveText>
+              </Pressable>
+
+              <Pressable
+                onPress={() => router.push("/(paywall)/pricing" as any)}
+                className="bg-night border border-light/20 py-2 rounded-xl"
+              >
+                <ResponsiveText size="caption" className="text-white text-center font-bricolage">
+                  4. Subscription Pricing
+                </ResponsiveText>
+              </Pressable>
+            </View>
+          </View>
 
           {/* Description Card */}
           <View
@@ -542,7 +587,7 @@ export default function PaywallPricingScreen() {
                     color: selectedPlan === "yearly" ? "#1C1F33" : "#F4F6FF",
                   }}
                 >
-                  Full access to Path, Rhythm, and 7 Days of Light
+                  Full access to your Path, your reflections, and every story.
                 </ResponsiveText>
               </View>
               <View

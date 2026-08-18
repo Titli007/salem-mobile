@@ -21,7 +21,7 @@ export function ProcessingStatusCard({ isReady, isQueued }: ProcessingStatusCard
           size="xlarge"
           className="text-peach font-young-serif text-center"
         >
-          {"Your sharing has been added\nto the queue"}
+          Your reflection is being written
         </ResponsiveText>
       ) : (
         <ResponsiveText

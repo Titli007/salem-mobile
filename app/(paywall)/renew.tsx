@@ -433,16 +433,20 @@ export default function PaywallRenewScreen() {
                 {/* Feature bullets */}
                 <View style={{ gap: 12, marginBottom: 24 }}>
                   {[
-                    "Full 7-day Path arcs",
-                    "1,278 stories from Torah, Talmud, Midrash",
-                    "All four narrated voices",
-                    "7 Days of Light — daily reflections",
+                    { title: "Your reflections", desc: "Up to three a day, whenever you need them" },
+                    { title: "Your practices", desc: "Three guided practices with every reflection" },
+                    { title: "Four narrated voices", desc: "Full narration across all 1,278 stories" },
                   ].map((feature) => (
-                    <View key={feature} style={{ flexDirection: "row", gap: 12 }}>
+                    <View key={feature.title} style={{ flexDirection: "row", gap: 12 }}>
                       <ResponsiveText size="body" className="text-peach font-bricolage">—</ResponsiveText>
-                      <ResponsiveText size="body" className="text-light font-bricolage" style={{ flex: 1 }}>
-                        {feature}
-                      </ResponsiveText>
+                      <View style={{ flex: 1 }}>
+                        <ResponsiveText size="body" className="text-light font-bricolage-semibold">
+                          {feature.title}
+                        </ResponsiveText>
+                        <ResponsiveText size="small" className="text-light/60 font-bricolage mt-0.5" style={{ lineHeight: 18 }}>
+                          {feature.desc}
+                        </ResponsiveText>
+                      </View>
                     </View>
                   ))}
                 </View>
@@ -639,9 +643,30 @@ export default function PaywallRenewScreen() {
               className="text-light font-bricolage-semibold text-center"
               lineHeightRatio={1.5}
             >
-              Continue your Path. Receive reflections through the Three-Day
-              Rhythm. Unlock the full Shalem.
+              Continue your Path. Receive reflections through your Rhythm. Unlock
+              the full Shalem.
             </ResponsiveText>
+          </View>
+
+          {/* Feature bullets */}
+          <View style={{ gap: 12, marginTop: 24, paddingHorizontal: 4 }}>
+            {[
+              { title: "Your reflections", desc: "Up to three a day, whenever you need them" },
+              { title: "Your practices", desc: "Three guided practices with every reflection" },
+              { title: "Four narrated voices", desc: "Full narration across all 1,278 stories" },
+            ].map((feature) => (
+              <View key={feature.title} style={{ flexDirection: "row", gap: 12 }}>
+                <ResponsiveText size="body" className="text-peach font-bricolage">—</ResponsiveText>
+                <View style={{ flex: 1 }}>
+                  <ResponsiveText size="body" className="text-light font-bricolage-semibold">
+                    {feature.title}
+                  </ResponsiveText>
+                  <ResponsiveText size="small" className="text-light/60 font-bricolage mt-0.5" style={{ lineHeight: 18 }}>
+                    {feature.desc}
+                  </ResponsiveText>
+                </View>
+              </View>
+            ))}
           </View>
 
           {/* Pricing Options */}

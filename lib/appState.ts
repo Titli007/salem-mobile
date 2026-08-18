@@ -171,21 +171,23 @@ export function isRouteAllowed(state: AppState, route: string): boolean {
 
   switch (state) {
     case 'UNAUTHENTICATED':
-      // Allowed: /(onboarding)/*, /(auth)/login, /(auth)/signup
+      // Allowed: /(onboarding)/*, /(auth)/login, /(auth)/signup, /(paywall)/*
       // Signup is allowed because user completes onboarding locally before creating account
-      // NOT allowed: /, /(main)/*, /(paywall)/*
+      // NOT allowed: /, /(main)/*
       if (normalizedRoute.startsWith('/(onboarding)')) return true;
       if (normalizedRoute.startsWith('/(sharing)')) return true;
       if (normalizedRoute.startsWith('/(auth)')) return true;
+      if (normalizedRoute.startsWith('/(paywall)')) return true;
       if (isPublicSparkView) return true;
       return false;
 
     case 'ONBOARDING':
-      // Allowed: /(onboarding)/*, /(sharing)/*, /(auth)/*
-      // NOT allowed: /(auth)/login, /(main)/*, /(paywall)/*, /, /(sharing)/*
+      // Allowed: /(onboarding)/*, /(sharing)/*, /(auth)/*, /(paywall)/*
+      // NOT allowed: /(auth)/login, /(main)/*, /, /(sharing)/*
       if (normalizedRoute.startsWith('/(onboarding)')) return true;
       if (normalizedRoute.startsWith('/(sharing)')) return true;
       if (normalizedRoute.startsWith('/(auth)')) return true;
+      if (normalizedRoute.startsWith('/(paywall)')) return true;
       if (isPublicSparkView) return true;
       return false;
 

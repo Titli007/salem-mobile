@@ -14,6 +14,8 @@ const ROUTES: { label: string; path: string }[] = [
   { label: "Journal", path: "/(main)/journal" },
   { label: "Paywall Welcome", path: "/(paywall)/welcome" },
   { label: "Paywall Pricing", path: "/(paywall)/pricing" },
+  { label: "Paywall Renew (Path Source)", path: "/(paywall)/renew?source=path" },
+  { label: "Paywall Renew (Regular)", path: "/(paywall)/renew" },
   { label: "Paywall (index)", path: "/(paywall)" },
   { label: "Profile", path: "/(main)/profile" },
   { label: "Simulation Tools", path: "/(screens)/debug/simulation" },

@@ -27,6 +27,10 @@ export function useSubscriptionCheck() {
      */
     const checkSubscriptionDetailed = useCallback(
         async (): Promise<"valid" | "invalid" | "unknown"> => {
+            const state = useSubscriptionStore.getState();
+            if (state.backendStatus?.isValid === true && state.isBackdoorActive === true) {
+                return "valid";
+            }
             try {
                 const status = await subscriptionService.getBackendSubscriptionStatus();
                 // Push the fresh row into the store regardless of validity so

@@ -35,8 +35,8 @@
       },
       "env": {
         "APP_VARIANT": "shalem",
-        "EXPO_PUBLIC_SUPABASE_URL": "https://zntiszzmvbebkbvaovpa.supabase.co",
-        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpudGlzenptdmJlYmtidmFvdnBhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY3OTcxMzEsImV4cCI6MjEwMjM3MzEzMX0.cT4WxNaYWt8RNNhF6ChlVDC7zbIUvWxrwM5omeCoL-c",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://ppbzkpannqyjylxegegh.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwYnprcGFubnF5anlseGVnZWdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5MDQ3NTAsImV4cCI6MjEwMjQ4MDc1MH0.Qg9wy9JvSEkW7Fr69F5rSc3SyhEndAsm4S5Uce2WTaE",
         "EXPO_PUBLIC_ENV": "development",
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       }

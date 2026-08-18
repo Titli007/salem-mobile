@@ -27,6 +27,7 @@ import { useBoostStatus } from "@/hooks/useBoostStatus";
 import { useLockBoostStatus } from "@/hooks/useLockBoostStatus";
 import { useSubscription } from "@/hooks/useSubscription";
 import { CustomAlert } from "@/components/ui/CustomAlert";
+import { useSubscriptionStore } from "@/stores/subscriptionStore";
 import { ensureOnboardingPath } from "@/utils/ensureOnboardingPath";
 import { resolvePathIntention } from "@/utils/pathIntention";
 
@@ -60,6 +61,7 @@ export default function HomeScreen() {
   // is in flight (the press handler is async and otherwise re-entrant).
   const sharePressInFlightRef = useRef(false);
   const [showNameTooltip, setShowNameTooltip] = useState(false);
+  const [showQaBoostBanner, setShowQaBoostBanner] = useState(false);
 
   // Use the shared boost status hook
   const { boostStatus, refetch: refetchBoostStatus } = useBoostStatus(user?.id);
@@ -474,20 +476,40 @@ export default function HomeScreen() {
         </View>
 
         <View style={{ gap: 20, flexGrow: 1 }}>
-          {/* Boost Indicator - show when boost is active */}
-          {FEATURE_FLAGS.SEVEN_DAYS_OF_LIGHT && boostStatus?.isActive && boostStatus.boostStartedAt && (
+          {/* QA Debug: Toggle Boost Banner */}
+          {useSubscriptionStore.getState().isBackdoorActive && (
+            <View style={{ flexDirection: "row" }}>
+              <Pressable
+                onPress={() => setShowQaBoostBanner(!showQaBoostBanner)}
+                style={{
+                  backgroundColor: "#252941",
+                  borderWidth: 1,
+                  borderColor: "rgba(255, 196, 121, 0.4)",
+                  paddingVertical: 8,
+                  borderRadius: 12,
+                  flex: 1,
+                }}
+              >
+                <ResponsiveText size="caption" className="text-peach text-center font-bricolage">
+                  {showQaBoostBanner ? "Hide QA Boost Indicator (AFTER)" : "Show QA Boost Indicator (BEFORE)"}
+                </ResponsiveText>
+              </Pressable>
+            </View>
+          )}
 
-
+          {/* Boost Indicator - show when boost is active or QA override is active */}
+          {((FEATURE_FLAGS.SEVEN_DAYS_OF_LIGHT && boostStatus?.isActive && boostStatus.boostStartedAt) ||
+            (useSubscriptionStore.getState().isBackdoorActive && showQaBoostBanner)) && (
             <HomeBoostIndicator
-              boostStartedAt={boostStatus.boostStartedAt}
-              daysRemaining={boostStatus.daysRemaining}
+              boostStartedAt={boostStatus?.boostStartedAt || new Date().toISOString()}
+              daysRemaining={boostStatus?.daysRemaining ?? 5}
               userId={user?.id || ''}
               onBoostEnded={async () => {
+                setShowQaBoostBanner(false);
                 await refetchBoostStatus();
                 await refetchLockBoostStatus();
               }}
             />
-
           )}
 
           {/* Path active row — its own section, slim pill matching the

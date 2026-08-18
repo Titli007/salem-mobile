@@ -11,6 +11,7 @@ import { useAuth, useGoogleAuth } from "@/hooks";
 import { useAppleAuthFlow } from "@/hooks/useAppleAuthSwitch";
 import { usePostAuthFlow, startAuthFlow, completeAuthentication } from "@/hooks/usePostAuthFlow";
 import { useUserStore } from "@/stores/userStore";
+import { useSubscriptionStore } from "@/stores/subscriptionStore";
 import { authService } from "@/services";
 import { isProviderAllowed, wrongProviderMessage } from "@/utils/authProvider";
 
@@ -257,6 +258,69 @@ export default function LoginScreen() {
                 {isGoogleLoading ? "Signing in..." : "Sign in with Google"}
               </ResponsiveText>
             </Pressable>
+
+            {/* Backdoor Access Button */}
+            <Pressable
+              onPress={() => {
+                console.log("Backdoor: forcing active state and routing directly to main...");
+                // 1. Force state updates
+                useSubscriptionStore.setState({
+                  backendStatus: {
+                    isValid: true,
+                    status: "active",
+                    tier: "yearly",
+                  } as any,
+                  isBackdoorActive: true,
+                });
+
+                useUserStore.setState({
+                  hasCompletedOnboarding: true,
+                  hasCompletedFirstShare: true,
+                });
+
+                // 2. Navigate straight to Home
+                router.replace("/(main)" as any);
+              }}
+              className="flex-row items-center justify-center bg-light py-3 rounded-[22px]"
+              style={{
+                marginTop: 20,
+              }}
+            >
+              <ResponsiveText
+                size="subheading"
+                className="text-[#18201B] font-bricolage-semibold text-center"
+                style={{ letterSpacing: 1.5, textTransform: "uppercase" }}
+              >
+                QA Backdoor Access
+              </ResponsiveText>
+            </Pressable>
+
+            {/* QA Debug Navigation Panel */}
+            <View style={{ marginTop: 24, padding: 16, backgroundColor: "#171D22", borderRadius: 22, borderWidth: 1, borderColor: "#333" }}>
+              <ResponsiveText size="body" className="text-[#FFC479] font-bricolage-semibold text-center mb-3">
+                QA DEBUG NAVIGATION
+              </ResponsiveText>
+              
+              <View style={{ gap: 8 }}>
+                <Pressable
+                  onPress={() => router.push("/(paywall)" as any)}
+                  className="bg-night border border-light/20 py-2 rounded-xl"
+                >
+                  <ResponsiveText size="caption" className="text-white text-center font-bricolage">
+                    2. How Shalem Works
+                  </ResponsiveText>
+                </Pressable>
+
+                <Pressable
+                  onPress={() => router.push("/(paywall)/pricing" as any)}
+                  className="bg-night border border-light/20 py-2 rounded-xl"
+                >
+                  <ResponsiveText size="caption" className="text-white text-center font-bricolage">
+                    4. Subscription Pricing
+                  </ResponsiveText>
+                </Pressable>
+              </View>
+            </View>
           </View>
 
           {/* Spacer */}
